@@ -177,10 +177,19 @@ como ponto de partida de uma revisão.
 
 ## O que ainda falta (proposital)
 
-- Não rodei a suíte de avaliação da skill; a revisão humana é o próximo passo.
-- O `export_guide.py` (gerador de PDF) não foi incluído: o guia anterior usa um
-  pipeline próprio (HTML → Chrome → PyMuPDF) que ainda não foi generalizado.
-- A descrição de acionamento pode ser otimizada depois que você validar os modos.
+- **Avaliação formal da própria skill:** ainda não há uma suíte de `evals/` (casos de
+  teste com gabarito, baseline sem skill e resultados) rodada via skill-creator; a
+  revisão humana dos modos continua sendo o próximo passo.
+- **Otimização da descrição de acionamento:** a descrição foi ampliada na v1.4 para
+  cobrir agentes em produção (function calling, `allowed`, retries, orçamento de tokens,
+  memória, lacunas/`source`, prompt injection em mídia e HITL), mas ainda falta rodar o
+  otimizador de gatilhos com um conjunto de queries (should-trigger × should-not-trigger).
+- **`export_guide.py`:** o gerador de PDF (HTML → Chrome → PyMuPDF) continua fora da
+  skill; o pipeline do guia anterior ainda não foi generalizado.
+- **Licença:** o repositório ainda não tem `LICENSE`; falta escolher entre MIT, Apache
+  2.0 ou outra.
+- **Testes automatizados:** `assets/agent_guardrails.py` roda como demo executável, mas
+  ainda não há `pytest`/CI cobrindo os scripts e o template.
 
 ## Estrutura
 
